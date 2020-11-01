@@ -11,3 +11,6 @@
 * The second replication cluster established in the different geo region, it may only support read. All writes will be redirected to the primary cluster. 
 
 [[/images/DeGitX_Sharding.jpg|Sharding]]
+
+### References
+https://gitlab.com/gitlab-org/gitaly/-/blob/master/doc/design_ha.md
