@@ -1,3 +1,4 @@
+[[/images/DeGitX_Sharding.jpg|Sharding]]
 * Each repository is saved in one node and replicated to two other nodes in the same sharding.  
 * Eventual consistency of the secondary replicas. (Not a strong consistency solution)
 * Automatic failover from the primary to the secondary
