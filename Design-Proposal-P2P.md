@@ -2,17 +2,20 @@
 
 The solution could be the implementation of distributed Git repository manager with strong consistent replica nodes. It guarantees high availability across different regions, durability by replicating repositories on different server racks, read scalability by routing fetch traffic to different nodes. DeGit is a peer-to-peer system, no persistent master nodes exists. Each node knows about each other due to discovery protocol. 
 
-## How to create a new repository
+## From the white paper: How to create a new repository
 The diagram 6 explains how administrator creates new repository with replication on predefined storage nodes by specifying its locator IDs:
 1. Administrator sends request to the dashboard to create new repository R at nodes with locators L  
-Questions: 
+**Questions**: 
     * Is this a constraint that every time a developer wants to create a new repository, he/she will have to contact the administrator to create one first? Need to check with the customers
     * How does an administrator decide which node and which locator to create a NEW repository R? 
     * What is the relationship between Node N and Locator L?  Is it 1:1 relationship? Are they always sitting (installed) in the same VM or container? 
 
 2. Dashboard service performs a lookup of R in metadata storage
-3 Metadata storage returns locator IDs L’ of R repository if any
-4, 5 If L’ locators are not emmpty, dashboard returns error to administrator
+3. Metadata storage returns locator IDs L’ of R repository if any
+**Questions**:
+    * This is new repository.  The storage shall never return the locator ID L, shouldn't it? Should we create an algorithm to identify which Node to store the new repository and then save the information to Locator L?  
+    * For a new repository, why do we need to identify the locator ID L for the first place?  
+4. 5 If L’ locators are not emmpty, dashboard returns error to administrator
 6 If no node locator is associated with repository R, then dashboard asynchronously sends requests to each node with locator ID l from list
 L
 7 Dashboard asks node l to start manage repository R, and specify other
