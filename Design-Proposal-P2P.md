@@ -2,7 +2,33 @@
 
 The solution could be the implementation of distributed Git repository manager with strong consistent replica nodes. It guarantees high availability across different regions, durability by replicating repositories on different server racks, read scalability by routing fetch traffic to different nodes. DeGit is a peer-to-peer system, no persistent master nodes exists. Each node knows about each other due to discovery protocol. 
 
-[[/images/P2P.jpg|p2p]] 
+## How to create a new repository
+The diagram 6 explains how administrator creates new repository with replication on predefined storage nodes by specifying its locator IDs:
+1. Administrator sends request to the dashboard to create new repository R at nodes with locators L  
+Questions: 
+    * Is this a constraint that every time a developer wants to create a new repository, he/she will have to contact the administrator to create one first? Need to check with the customers
+    * How does an administrator decide which node and which locator to create a NEW repository R? 
+    * What is the relationship between Node N and Locator L?  Is it 1:1 relationship? Are they always sitting (installed) in the same VM or container? 
+
+2. Dashboard service performs a lookup of R in metadata storage
+3 Metadata storage returns locator IDs L’ of R repository if any
+4, 5 If L’ locators are not emmpty, dashboard returns error to administrator
+6 If no node locator is associated with repository R, then dashboard asynchronously sends requests to each node with locator ID l from list
+L
+7 Dashboard asks node l to start manage repository R, and specify other
+node locator IDs; The node l try to organize consensus between nodes
+L, and leader asks all other members to manage repository R
+8 On success, node l updates metadata with mapping of repository R hash
+to node locator l
+9 Meanwhile, the dashboard is performing query requests to the metadata
+storage to get locator IDs of repository R; Metadata storage returns IDs
+L’.
+10 In case if L’ is a subset of L and the size of L’ is greater or equal to half
+size of L plus 1 (size(L’) >= size(L)/2 + 1)
+11 Dashboard finishes with success status
+12 If waiting timeout is reached
+13 Dashboard finishes with error status
+14 Dashboard returns with success or error status to administrator
 
 Open Questions: 
 1. Routing rules
