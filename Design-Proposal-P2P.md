@@ -16,10 +16,12 @@ The diagram 6 explains how administrator creates new repository with replication
     * This is new repository.  The storage shall never return the locator ID L, shouldn't it? 
     * For a new repository, why do we need to identify the locator ID L for the first place?  Should we create an algorithm to identify which Node to store the new repository and then save the information to Locator L?  
 
-4. 5 If L’ locators are not emmpty, dashboard returns error to administrator
-6 If no node locator is associated with repository R, then dashboard asynchronously sends requests to each node with locator ID l from list
-L
-7 Dashboard asks node l to start manage repository R, and specify other
+4. If L’ locators are not empty, dashboard returns error to administrator. Please check the white paper, there are two numbers next to this point, 4 and 5. Please remove one. 
+**Questions**
+    * What does "Not Empty" mean here? It may not be the right choice of English word.  It is hard to guess here.  Do you mean is the locator for this repository does not exist, it shall return error?  
+
+6. If no node locator is associated with repository R, then dashboard asynchronously sends requests to each node with locator ID l from list L
+7. Dashboard asks node l to start manage repository R, and specify other
 node locator IDs; The node l try to organize consensus between nodes
 L, and leader asks all other members to manage repository R
 8 On success, node l updates metadata with mapping of repository R hash
