@@ -11,10 +11,11 @@ The diagram 6 explains how administrator creates new repository with replication
     * What is the relationship between Node N and Locator L?  Is it 1:1 relationship? Are they always sitting (installed) in the same VM or container? 
 
 2. Dashboard service performs a lookup of R in metadata storage
-3. Metadata storage returns locator IDs L’ of R repository if any
+3. Metadata storage returns locator IDs L’ of R repository if any 
 **Questions**:
-    * This is new repository.  The storage shall never return the locator ID L, shouldn't it? Should we create an algorithm to identify which Node to store the new repository and then save the information to Locator L?  
-    * For a new repository, why do we need to identify the locator ID L for the first place?  
+    * This is new repository.  The storage shall never return the locator ID L, shouldn't it? 
+    * For a new repository, why do we need to identify the locator ID L for the first place?  Should we create an algorithm to identify which Node to store the new repository and then save the information to Locator L?  
+
 4. 5 If L’ locators are not emmpty, dashboard returns error to administrator
 6 If no node locator is associated with repository R, then dashboard asynchronously sends requests to each node with locator ID l from list
 L
