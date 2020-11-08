@@ -19,9 +19,12 @@ The diagram 6 explains how administrator creates new repository with replication
 
 4. If L’ locators are not empty, dashboard returns error to administrator. Please check the white paper, there are two numbers next to this point, 4 and 5. Please remove one. 
 **Questions**
-    * What does "Not Empty" mean here? It may not be the right choice of English word.  It is hard to guess here.  Do you mean is the locator for this repository does not exist, it shall return error?  
+    * What does "Not Empty" mean here? It may not be the right choice of English word.  It is hard to guess here.  Do you mean if the locator for this repository does not exist, it shall return error?  
 
 6. If no node locator is associated with repository R, then dashboard asynchronously sends requests to each node with locator ID l from list L
+    * How does "asynchronously" communicate between the dashboard with other nodes? The dashboard sends the requests but how does the dashboard receive the result without waiting for the result? Do yo need a queue somewhere in the middle? 
+    * This is new repository.  How does the new repository receive the list L? Does the dashboard receive the list L from the metadata store? How many elements might exist in the list L? 
+
 7. Dashboard asks node l to start manage repository R, and specify other node locator IDs; The node l try to organize consensus between nodes
 L, and leader asks all other members to manage repository R
 8. On success, node l updates metadata with mapping of repository R hash
