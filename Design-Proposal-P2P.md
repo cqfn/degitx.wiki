@@ -32,6 +32,7 @@ The diagram 6 explains how administrator creates new repository with replication
 8. On success, node l updates metadata with mapping of repository R hash to node locator l
     * Can you describe what is the success here?  The majority of votes are received by the lead node l? 
 9. Meanwhile, the dashboard is performing query requests to the metadata storage to get locator IDs of repository R; Metadata storage returns IDs L’.
+    * In the step 7, it specifies "Dashboard asks node l to start manage repository R, and specify other node locator IDs".  So the dashboard knows node l and other locator IDs. Why does step 9 query the metadata storage again? 
 10. In case if L’ is a subset of L and the size of L’ is greater or equal to half size of L plus 1 (size(L’) >= size(L)/2 + 1)
 11. Dashboard finishes with success status
 12. If waiting timeout is reached
