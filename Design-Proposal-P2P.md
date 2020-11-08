@@ -25,10 +25,12 @@ The diagram 6 explains how administrator creates new repository with replication
     * How does "asynchronously" communicate between the dashboard with other nodes? The dashboard sends the requests but how does the dashboard receive the result without waiting for the result? Do yo need a queue somewhere in the middle? 
     * This is new repository.  How does the new repository receive the list L? Does the dashboard receive the list L from the metadata store? How many elements might exist in the list L? 
 
-7. Dashboard asks node l to start manage repository R, and specify other node locator IDs; The node l try to organize consensus between nodes
-L, and leader asks all other members to manage repository R
-8. On success, node l updates metadata with mapping of repository R hash
-to node locator l
+7. Dashboard asks node l to start manage repository R, and specify other node locator IDs; The node l try to organize consensus between nodes L, and leader asks all other members to manage repository R
+    * What happens if node l no longer responds to the dashboard at this point?  
+    * What happens if node l goes down in the middle of consensus process? 
+
+8. On success, node l updates metadata with mapping of repository R hash to node locator l
+    * Can you describe what is the success here?  The majority of votes are received by the lead node l? 
 9. Meanwhile, the dashboard is performing query requests to the metadata storage to get locator IDs of repository R; Metadata storage returns IDs L’.
 10. In case if L’ is a subset of L and the size of L’ is greater or equal to half size of L plus 1 (size(L’) >= size(L)/2 + 1)
 11. Dashboard finishes with success status
