@@ -1,5 +1,4 @@
 # Proposal: P2P system
-http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.68.4986&rep=rep1&type=pdf
 
 The solution could be the implementation of distributed Git repository manager with strong consistent replica nodes. It guarantees high availability across different regions, durability by replicating repositories on different server racks, read scalability by routing fetch traffic to different nodes. DeGit is a peer-to-peer system, no persistent master nodes exists. Each node knows about each other due to discovery protocol. 
 
@@ -19,3 +18,7 @@ Open Questions:
 * Where is node-repository mapping saved? 
 
 Here is my understanding from the original description.  Each DeGitX has a locator, which will find other nodes that has the same repository. The public and private keys are used to protect some information, such as the URLs of these nodes.   
+
+#References
+
+http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.68.4986&rep=rep1&type=pdf
