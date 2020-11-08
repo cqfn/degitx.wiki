@@ -9,6 +9,7 @@ The diagram 6 explains how administrator creates new repository with replication
     * Is this a constraint that every time a developer wants to create a new repository, he/she will have to contact the administrator to create one first? Need to check with the customers
     * How does an administrator decide which node and which locator to create a NEW repository R? 
     * What is the relationship between Node N and Locator L?  Is it 1:1 relationship? Are they always sitting (installed) in the same VM or container? 
+    * It seems that Locator is just the ID of a node.  Is it correct? If not, what else does it do? Also in Figure 3 of the white paper, plural is used for Locator(s), does it mean that there are multiple instances of Locator living inside a node? 
 
 2. Dashboard service performs a lookup of R in metadata storage
 3. Metadata storage returns locator IDs L’ of R repository if any 
@@ -21,22 +22,18 @@ The diagram 6 explains how administrator creates new repository with replication
     * What does "Not Empty" mean here? It may not be the right choice of English word.  It is hard to guess here.  Do you mean is the locator for this repository does not exist, it shall return error?  
 
 6. If no node locator is associated with repository R, then dashboard asynchronously sends requests to each node with locator ID l from list L
-7. Dashboard asks node l to start manage repository R, and specify other
-node locator IDs; The node l try to organize consensus between nodes
+7. Dashboard asks node l to start manage repository R, and specify other node locator IDs; The node l try to organize consensus between nodes
 L, and leader asks all other members to manage repository R
-8 On success, node l updates metadata with mapping of repository R hash
+8. On success, node l updates metadata with mapping of repository R hash
 to node locator l
-9 Meanwhile, the dashboard is performing query requests to the metadata
-storage to get locator IDs of repository R; Metadata storage returns IDs
-L’.
-10 In case if L’ is a subset of L and the size of L’ is greater or equal to half
-size of L plus 1 (size(L’) >= size(L)/2 + 1)
-11 Dashboard finishes with success status
-12 If waiting timeout is reached
-13 Dashboard finishes with error status
-14 Dashboard returns with success or error status to administrator
+9. Meanwhile, the dashboard is performing query requests to the metadata storage to get locator IDs of repository R; Metadata storage returns IDs L’.
+10. In case if L’ is a subset of L and the size of L’ is greater or equal to half size of L plus 1 (size(L’) >= size(L)/2 + 1)
+11. Dashboard finishes with success status
+12. If waiting timeout is reached
+13. Dashboard finishes with error status
+14. Dashboard returns with success or error status to administrator
 
-Open Questions: 
+## Open Questions: (Don't worry them for now)
 1. Routing rules
 * How does the client locate the first locator or the first node? 
 * How does the locator in each node find the other 2/3 nodes to replicate
