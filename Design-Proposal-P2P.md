@@ -6,7 +6,7 @@ The solution could be the implementation of distributed Git repository manager w
 The diagram 6 explains how administrator creates new repository with replication on predefined storage nodes by specifying its locator IDs:
 1. Administrator sends request to the dashboard to create new repository R at nodes with locators L  
 **Questions**: 
-    * Is this a constraint that every time a developer wants to create a new repository, he/she will have to contact the administrator to create one first? Need to check with the customers
+    * Is this a constraint that every time a developer wants to create a new repository, he/she will have to contact the administrator to create one first? **Answer**: By talking with our customers, developers shall be able to create the new repositories without the administrator.  The only exception is by default all the repositories are public, thus only the administrator can change the repository to the private. 
     * How does an administrator decide which node and which locator to create a NEW repository R? 
     * What is the relationship between Node N and Locator L?  Is it 1:1 relationship? Are they always sitting (installed) in the same VM or container? 
     * It seems that Locator is just the ID of a node.  Is it correct? If not, what else does it do? Also in Figure 3 of the white paper, plural is used for Locator(s), does it mean that there are multiple instances of Locator living inside a node? 
