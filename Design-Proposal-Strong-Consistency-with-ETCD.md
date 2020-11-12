@@ -1,4 +1,4 @@
-# System Design in One Single Region Deployment
+# System Design Overview in One Single Region Deployment
 
 The frontend server will offer the same gRPC APIs that are fully compatible with Gitaly, to serve three different clients:
 1. gitlab-shell
@@ -13,3 +13,5 @@ Not only does FES provide the gPRC interface, but also it enforces the strong co
 BES executes git operations including git push, git pull, etc.  Reference-transaction hooks might be the most critical operation implemented by BES
 
 [[/images/chao/deployment.png]]
+
+# Call Sequences for Various Git Operations
