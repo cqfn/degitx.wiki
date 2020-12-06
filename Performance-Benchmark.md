@@ -9,6 +9,13 @@ Back in 2015 GitHub.com and GitHub Enterprise tested the performance of the all-
 
 The benchmark script cloned data over HTTPS or SSH and against the github/gitignore repository. The repository was picked because it is pretty small yet still has some realistic activity. In the benchmark we ramped up the number of concurrent clones over time in order to see how the VM handled heavier and heavier load. This also served as a way to determine the amount of load the benchmark script itself could generate running from a single client. After each clone, our script would output a timestamp with the start time, duration of the operation, and exit status of the clone. 
 
-**Git Clone Over HTTPS against GitHub.com **
+**Git Clone Over HTTPS against GitHub.com**
+             
+| Number of concurrent requests | # Git Operation/s| Response Time P25 | Response Time p75 | Response Time P99 | 
+|-------------------------------|------------------|-------------------|-------------------|-------------------|
+|           12                  |        40        | 1                 |100 ms             |300 ms             |
+|           36                  |        43        | 220 ms            |300 ms             |600 ms             |
+|          228                  |        57        | 2s                |3s                 |8s                 | 
+
 
 
