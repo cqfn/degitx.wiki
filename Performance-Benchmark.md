@@ -13,9 +13,9 @@ The benchmark script cloned data over HTTPS or SSH and against the github/gitign
              
 | Number of concurrent requests | # Git Operation/s| Response Time P25 | Response Time p75 | Response Time P99 | 
 |-------------------------------|------------------|-------------------|-------------------|-------------------|
-|           12                  |        40        | 1                 |100 ms             |300 ms             |
-|           36                  |        43        | 220 ms            |300 ms             |600 ms             |
-|          228                  |        57        | 2s                |3s                 |8s                 | 
+|           12                  |        25        | 1                 |100 ms             |300 ms             |
+|           36                  |        65        | 220 ms            |300 ms             |600 ms             |
+|          228                  |        55        | 2s                |3s                 |8s                 | 
 
 
 
