@@ -1,0 +1,14 @@
+## Introduction
+
+When developing DegitX, we will maintain the performance measurement of various git operations when introducing the new design and new implementation. Specifically, Degitx supports the strong consistency of the git repository. We shall measure git push when each repository may have zero or multiple replicas as requested by the teams.  
+
+## Industry Comparison 
+### GitHub did _git clone_ performance benchmark
+
+Back in 2015 GitHub.com and GitHub Enterprise tested the performance of the all-important git clone operation with a simple yet effective solution: a script that could run a series of simultaneous git clone commands against an Enterprise server.
+
+The benchmark script cloned data over HTTPS or SSH and against the github/gitignore repository. The repository was picked because it is pretty small yet still has some realistic activity. In the benchmark we ramped up the number of concurrent clones over time in order to see how the VM handled heavier and heavier load. This also served as a way to determine the amount of load the benchmark script itself could generate running from a single client. After each clone, our script would output a timestamp with the start time, duration of the operation, and exit status of the clone. 
+
+**Git Clone Over HTTPS against GitHub.com **
+
+
