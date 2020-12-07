@@ -48,5 +48,7 @@ https://www.youtube.com/watch?v=f7ecUqHxD7o
 * Large number of branches and tags > 1M
 * High push rate 10k+ per day
 * Public repos with 100+ clients
+
+
 Any call to git core is less than 1 second. Git clone Linux kernel code was reduced from over a minute to 1.63 second
 Set the limits CPU, memory, and network for any user who can use, including scripts
