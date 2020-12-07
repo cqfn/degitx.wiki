@@ -9,7 +9,7 @@ Back in 2015 GitHub.com and GitHub Enterprise tested the all-important git clone
 
 The benchmark script cloned data over HTTPS or SSH and against the github/gitignore repository. The repository was picked because it is pretty small yet still has some realistic activity. In the benchmark we ramped up the number of concurrent clones over time in order to see how the VM handled heavier and heavier load. This also served as a way to determine the amount of load the benchmark script itself could generate running from a single client. After each clone, our script would output a timestamp with the start time, duration of the operation, and exit status of the clone. 
 
-**Git Clone Over HTTPS against GitHub.com**
+***Git Clone Over HTTPS against GitHub.com**
              
 | Number of concurrent requests | # Git Operation/s| Response Time P25 | Response Time p75 | Response Time P99 | 
 |-------------------------------|------------------|-------------------|-------------------|-------------------|
@@ -19,7 +19,7 @@ The benchmark script cloned data over HTTPS or SSH and against the github/gitign
 |          228                  |        55        | 2s                |3s                 |8s                 | 
 
 
-## DeGitX Benchmark Objectives
+### DeGitX Benchmark Objectives
 1. Git Fetch
 10M, 200 objects, and in the same region.  Replicas are 0, 3, 5 respectively in three rows below. 
 
@@ -28,3 +28,15 @@ The benchmark script cloned data over HTTPS or SSH and against the github/gitign
 |           50                  | 5s                |10 s               |50s                |
 |           80                  | 5s                |10 s               |50s                |
 |          100                  | 5s                |10 s               |50s                |
+
+### GitLab Performance of fetching issues when merging 
+the method MergeRequest#closes_issues is used to return the list of issues to close (as an Array of Issue instances). https://about.gitlab.com/blog/2016/02/25/making-gitlab-faster/#sts=Performance%20Monitoring%20&%20Tooling
+
+To summarize the timings:
+* A mean of around 500 milliseconds
+* A 95th percentile between 1 and 1.5 seconds
+* A 99th percentile between 1.5 and 2 seconds
+
+## GitLab.com usage
+handling spikes of 300,000 transactions per second. GitLab.com is reaching 60,000 connections per second.
+in 2020, GitLab can have 1-2k sessions per second.
