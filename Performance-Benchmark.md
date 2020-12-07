@@ -34,9 +34,19 @@ the method MergeRequest#closes_issues is used to return the list of issues to cl
 
 To summarize the timings:
 * A mean of around 500 milliseconds
-* A 95th percentile between 1 and 1.5 seconds
-* A 99th percentile between 1.5 and 2 seconds
+* The 95th percentile between 1 and 1.5 seconds
+* The 99th percentile between 1.5 and 2 seconds
 
 ## GitLab.com usage
 handling spikes of 300,000 transactions per second. GitLab.com is reaching 60,000 connections per second.
 in 2020, GitLab can have 1-2k sessions per second.
+
+## GitHub Corner Cases in 2016
+https://www.youtube.com/watch?v=f7ecUqHxD7o 
+* Large repository can be 40GB+ 
+* Commit History can be 500k and 20 years history
+* Large number of branches and tags > 1M
+* High push rate 10k+ per day
+* Public repos with 100+ clients
+Any call to git core is less than 1 second. Git clone Linux kernel code was reduced from over a minute to 1.63 second
+Set the limits CPU, memory, and network for any user who can use, including scripts
