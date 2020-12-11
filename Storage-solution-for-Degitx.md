@@ -1,0 +1,1 @@
+If we decide to go with Kubernetes to manage all the backend nodes, we will have to evaluate some open source storage solutions.  Here is a good web site to compare available solutions. https://medium.com/volterra-io/kubernetes-storage-performance-comparison-v2-2020-updated-1c0b69f0dcf4
