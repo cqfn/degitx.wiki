@@ -20,13 +20,22 @@ There are multiple test scenarios to run against DeGitX system. Each test case h
  - node data verification to find and verify repository replicas on back-end nodes
  - TODO: more tools
 
-### Create and push new repo
+
+**For each test scenario, please specify what you expect for the results**
+
+### Create and push a new repo
 
 Scenario:
- 1. Create new repository using GitLab API
+ 1. Create a new repository using GitLab API
  2. Generate data for git repository
  3. Add remote to repo, push to GitLab shell
  4. Verify repository data on all replicas
+
+**Test Case:**  
+1. If the same repository name does not exist,
+>  Expected result:  
+ 2. If the same repository name does exist 
+>  Expected result: what is the error message or error code returned from API? And step 2 - 4 shall not happen if step 1 fails. 
 
 ### Fetch, update and push
 
