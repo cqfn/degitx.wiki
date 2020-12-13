@@ -26,7 +26,7 @@ There are multiple test scenarios to run against DeGitX system. Each test case h
 ### Create and push a new repo
 
 Scenario:
- 1. Create a new repository using GitLab API
+ 1. Create a new repository using GitLab API _Please add GitLab API here so it is easy to review what parameters are needed_
  2. Generate data for git repository
  3. Add remote to repo, push to GitLab shell
  4. Verify repository data on all replicas
