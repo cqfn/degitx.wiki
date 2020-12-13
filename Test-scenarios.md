@@ -35,7 +35,9 @@ Scenario:
 1. If the same repository name does not exist,
 >  Expected result:  
  2. If the same repository name does exist 
->  Expected result: what is the error message or error code returned from API? And step 2 - 4 shall not happen if step 1 fails. 
+>  Expected result: what is the error message or error code returned from API? And step 2 - 4 shall not happen if step 1 fails.
+ 3. If the creation of the new repository only partially succeeds?  Can this happen? 
+>  Expected result: clean up any partial data created in the process.  
 
 ### Fetch, update and push
 
