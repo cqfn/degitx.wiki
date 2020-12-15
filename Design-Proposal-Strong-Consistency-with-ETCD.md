@@ -9,6 +9,25 @@ The frontend server will offer the same gRPC APIs that are fully compatible with
 ## Front End Server (FES)
 Not only does FES provide the gPRC interface, but also it enforces the strong consistency by using the database and etcd.  Git Hooks are implemented to keep the communication between FES and the Back End Server (BES)   
 
+Wwe need FES provide some gRPC interface to do some administration jobs, such like:
+
+```
+// CreateRepositoryReplicas creates replicas of a specific repository
+rpc CreateRepositoryReplicas(CreateRepositoryReplicasRequest) returns (CreateRepositoryReplicasResponse)
+
+// RemoveRepositoryReplicas remove replica(s) of a specific repository
+rpc RemoveRepositoryReplicas(RemoveRepositoryReplicasRequest) returns (RemoveRepositoryReplicasResponse)
+
+// GetRepositoryReplicas returns replicas informations of a specific repository
+rpc GetRepositoryReplicas(GetRepositoryReplicasRequest) returns (GetRepositoryReplicasResponse)
+
+// SyncronizeRepositoryReplicas will lock all write actions and syncronize all replicas at once
+rpc SyncronizeRepositoryReplicas(SyncronizeRepositoryReplicasRequest) returns (SyncronizeRepositoryReplicasResponse)
+
+// RemoveRepository removes the repository and all replicas from the system
+rpc RemoveRepository(RemoveRepositoryRequest) returns (RemoveRepositoryResponse)
+```
+
 ## Back End Server (BES)
 BES executes git operations including git push, git pull, etc.  Reference-transaction hooks might be the most critical operation implemented by BES
 
