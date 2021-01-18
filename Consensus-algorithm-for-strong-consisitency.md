@@ -4,6 +4,11 @@ Identifying the leader
 2. When all RMs accept blob objects, TM initiates the reference update by choosing one random RM node and sending reference update requests. Let’s call this random node a “leader” of the transaction. 
 3. The leader is trying to prepare for commit by locking a reference and writing references on disk. 
 
+### In the picture below from the left to the right:
+* The first column is TM aka the Frontend
+* The second column is RM aka the Backend, and the leader randomly selected above
+* The third column is the rest of RMs, non-leader 
+![Paxos Commit](https://user-images.githubusercontent.com/3345425/104873404-47d85300-5905-11eb-800a-6879c5e7acc5.png)
 
 On success, the leader of RM nodes calls reference-transaction hook with “prepared” argument. Each back-end node in this commit scope `has an instance of Paxos` to agree on a transaction decision: prepared or aborted. `This string value will be called a decision`; each back-end and front-end exposes “acceptor” API for other back-end nodes and uses “proposer” client to send the decision to other nodes. 
 
