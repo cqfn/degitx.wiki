@@ -23,6 +23,10 @@ The TM (it also Paxos acceptor in the context of this transaction), is doing the
 `Each RM periodically checks the state of Paxos instances of current commit`, and if it sees that the quorum (N/2 + 1) of each Paxos instance has “prepare” value, then it sends commit message too. In case if RM node crashed, it send 1A Paxos message with larger ballot number for “abort” decision, `it guarantees` that if the same node already committed the transaction but didn’t remember the Paxos instance will respond with “prepared” decision. In case if TM fails, all of the nodes can complete the transaction because they check the status of Paxos instance and can commit or abort based on this decision.
 
 ### Questions: 
+* Wha is an instance of Paxos?  Is it running inside the node of RM? 
+* How is API of "Acceptor" running in RM, or TM node? 
+* How does each RM is listening for decisions accepted from Paxos instances? 
+* How does TM knows all Paxos instances have "prepared" message? 
 
 ### Benefits of using Paxos
 Paxos-commit guarantees the presence of only one leader that proposes updates. the decision is made only if the quorum is reached. The use of quorums provides partition tolerance by fencing minority partitions while the majority (N/2 + 1) continues to operate. This is the pessimistic approach to solving split-brain, so it comes with an inherent availability trade-off. This problem is mitigated by the fact that each node hosts a replicated state machine which can be rebuilt or reconciled once the partition is healed. this guarantees progress by partitioning if at least one part of the network has N/2 + 1 nodes. In other cases quorum is unreachable.
