@@ -15,6 +15,7 @@ On success, the leader of RM nodes calls reference-transaction hook with “prep
 When the leader is prepared, it performs `two actions`: 
 1) it sends 2A Paxos message with value “prepared” and ballot number 0 to all Paxos acceptors; **Assume all frontend and backend nodes are Paxos acceptors?** 
 2) it sends "prepare" message to all other RMs. 
+
 Each RM who received prepare messages it trying to prepare for the transaction `in the same way as it was performed by the leader`, except it doesn’t send prepare messages to other RMs on success. `Each RM is listening for decisions accepted from Paxos instances`, if it sees any “abort” decision, then it also aborts the transaction, if it sees that all RMs decided to commit, then it commits the transaction too. 
 
 The TM (it also Paxos acceptor in the context of this transaction), is doing the same: `if it receives any “abort” message`, then it sends abort to all RM, if all Paxos instances have “prepare” messages, it sends commit request to all RMs. 
