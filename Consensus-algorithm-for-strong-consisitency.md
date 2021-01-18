@@ -6,7 +6,7 @@ Identifying the leader
 
 ### In the picture below from the left to the right:
 * The first column is TM aka the Frontend
-* The second column is RM aka the Backend, and the leader randomly selected above
+* The second column is the leader of RMs (aka the Backend nodes) randomly selected above
 * The third column is the rest of RMs, non-leader 
 ![Paxos Commit](https://user-images.githubusercontent.com/3345425/104873404-47d85300-5905-11eb-800a-6879c5e7acc5.png)
 
