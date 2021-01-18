@@ -1,11 +1,11 @@
-When a client pushes new changes to DeGitX system, the request is handled by the front-end (a node which processes git request). This node will take the role of transaction-manager (TM). The front-end node finds all back-end nodes ( The back-end node _stores_ git repository replicas), where back-end node has a resource-manager role (RM). 
+When a client pushes new changes to DeGitX system, the request is handled by the front-end (a node which processes git request). This node will take the role of transaction-manager (TM). The front-end node finds all back-end nodes ( The back-end node _stores_ git repository replicas), where the back-end node has a resource-manager role (RM). 
 Identifying the leader
 1. TM node starts uploading blob objects to all RM nodes asynchronously. 
-2. When all RMs accepts blob objects, TM initiates the reference update by choosing one random RM node and sending reference update request. Let’s call this random node a “leader” of transaction. 
+2. When all RMs accept blob objects, TM initiates the reference update by choosing one random RM node and sending reference update requests. Let’s call this random node a “leader” of the transaction. 
 3. The leader is trying to prepare for commit by locking a reference and writing references on disk. 
 
 
-On success, the leader of RM nodes calls reference-transaction hook with “prepared” argument. Each back-end node in commit scope has an instance of Paxos to agree on a transaction decision: prepared or aborted. This string value will be called a decision; each back-end and front-end exposes “acceptor” API for other back-end nodes and uses “proposer” client to send the decision to other nodes. 
+On success, the leader of RM nodes calls reference-transaction hook with “prepared” argument. Each back-end node in this commit scope `has an instance of Paxos` to agree on a transaction decision: prepared or aborted. `This string value will be called a decision`; each back-end and front-end exposes “acceptor” API for other back-end nodes and uses “proposer” client to send the decision to other nodes. 
 
 When the leader is prepared, it performs `two actions`: 
 1) it sends 2A Paxos message with value “prepared” and ballot number 0 to all Paxos acceptors; **Assume all frontend and backend nodes are Paxos acceptors?** 
