@@ -16,9 +16,13 @@ When the leader is prepared, it performs `two actions`:
 1) it sends 2A Paxos message with value “prepared” and ballot number 0 to all Paxos acceptors; **Assume all frontend and backend nodes are Paxos acceptors?** 
 2) it sends "prepare" message to all other RMs. 
 
+
 Each RM who received prepare messages it trying to prepare for the transaction `in the same way as it was performed by the leader`, except it doesn’t send prepare messages to other RMs on success. `Each RM is listening for decisions accepted from Paxos instances`, if it sees any “abort” decision, then it also aborts the transaction, if it sees that all RMs decided to commit, then it commits the transaction too. 
 
 The TM (it also Paxos acceptor in the context of this transaction), is doing the same: `if it receives any “abort” message`, then it sends abort to all RM, if all Paxos instances have “prepare” messages, it sends commit request to all RMs. 
 `Each RM periodically checks the state of Paxos instances of current commit`, and if it sees that the quorum (N/2 + 1) of each Paxos instance has “prepare” value, then it sends commit message too. In case if RM node crashed, it send 1A Paxos message with larger ballot number for “abort” decision, `it guarantees` that if the same node already committed the transaction but didn’t remember the Paxos instance will respond with “prepared” decision. In case if TM fails, all of the nodes can complete the transaction because they check the status of Paxos instance and can commit or abort based on this decision.
 
+### Questions: 
+
+### Benefits of using Paxos
 Paxos-commit guarantees the presence of only one leader that proposes updates. the decision is made only if the quorum is reached. The use of quorums provides partition tolerance by fencing minority partitions while the majority (N/2 + 1) continues to operate. This is the pessimistic approach to solving split-brain, so it comes with an inherent availability trade-off. This problem is mitigated by the fact that each node hosts a replicated state machine which can be rebuilt or reconciled once the partition is healed. this guarantees progress by partitioning if at least one part of the network has N/2 + 1 nodes. In other cases quorum is unreachable.
