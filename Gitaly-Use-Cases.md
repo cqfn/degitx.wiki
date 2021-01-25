@@ -21,11 +21,7 @@
 * at the same tie, git-receive-pack on server prints status information to stderr and stdout 
 * status information get proxied back all the way to git client 
 
-* git-receive-pack receives git transport data from git client
-* gitlab-shell reads from stdin, chunks data and forwards across gRPC connection
-* gitaly server receives chunck and writes to stdin of git-receive-pack 
-
-# after pack data is sent
+## after pack data is sent
 * git-receive-pack tries to update refs
 * hooks run
 * hooks make pre-receive checks (g.g. to block force push, for protected branches, ...) 
