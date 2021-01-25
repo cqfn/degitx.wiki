@@ -7,7 +7,7 @@
 * client git sends ref update
 * server updates ref
   * this has hooks, which gitlab relies on, crucially
-      * pre-receive hook  (write packfile in the temp quarantine directory.  Gitaly calls back gitlab and gitlab use gRPC to call gitaly to check like restrictive branch) 
+      * pre-receive hook  (write packfile in the temp quarantine directory.  Gitaly calls back gitlab and gitlab use gRPC to call gitaly to check like restrictive branch) HA could be a challenge. 
       * update hook 
       * post-receive hook.  (Call backs to trigger gitlab CI) 
 
