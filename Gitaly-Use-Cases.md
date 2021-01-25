@@ -18,7 +18,7 @@
 * gitlab-shell packages data into protobuf message 
 * protobuf message goes across gRPC connection to gitaly 
 * gitaly server receives chunk and writes to stdin of git-receive-pack
-* at the same tie, git-receive-pack on server prints status information to stderr and stdout 
+* at the same time, git-receive-pack on server prints status information to stderr and stdout 
 * status information get proxied back all the way to git client 
 
 ## after pack data is sent
