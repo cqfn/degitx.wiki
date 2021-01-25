@@ -1,4 +1,16 @@
 # Git push over ssh
+## Summary
+* client runs 'git push'
+* client's git starts up remote git-receive-pack on server 
+* client git negotiates refs 
+* client git sends packfile data
+* client git sends ref update
+* server updates ref
+  * this has hooks, which gitlab relies on, crucially
+      * pre-receive hook  (write packfile in the temp quarantine directory.  Gitaly calls back gitlab and gitlab use gRPC to call gitaly to check like restrictive branch) 
+      * update hook 
+      * post-receive hook.  (Call backs to trigger gitlab CI) 
+
 ## per session
 * git client connects to gitlab via ssh,
 * sshd spawns gitlab-shell
