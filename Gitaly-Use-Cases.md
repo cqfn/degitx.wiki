@@ -50,4 +50,4 @@
 * git on client picks what refs/ commints it wants to have
 * git client makes HTTP request: POST https://github.com/...git/git-upload-pack
 ** POST body: description of "wants"
-** POST RESPONSE: packfile with the requested objects and a ref update
+** POST RESPONSE: packfile with the requested objects and a ref update description
