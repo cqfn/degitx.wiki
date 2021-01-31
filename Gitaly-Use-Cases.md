@@ -42,3 +42,12 @@
 * on success, git-receive pack prints some messages and exit with 0
 * gitlab-shall exits with 0
 * git client knows push is done
+
+# Git clone 
+* user runs git clone https://github.com/....git
+* git makes HTTP request: GET https://github.com...git/info/refs&service=git-upload-pack
+* git on server returns list of all references
+* git on client picks what refs/ commints it wants to have
+* git client makes HTTP request: POST https://github.com/...git/git-upload-pack
+** POST body: description of "wants"
+** POST RESPONSE: packfile with the requested objects and a ref update
